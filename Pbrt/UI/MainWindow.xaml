@@ -1,0 +1,233 @@
+﻿<Window x:Class="Pbrt.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Pbrt.UI"
+        mc:Ignorable="d"
+        Title="PBRT Renderer" Height="700" Width="1200"
+        MinWidth="900" MinHeight="500"
+        Background="{DynamicResource BackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <Border Grid.Row="0" 
+                Background="{DynamicResource PanelBrush}" 
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="10,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <WrapPanel Grid.Column="0" Orientation="Horizontal" ItemHeight="45">
+                    <WrapPanel.Resources>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Orientation" Value="Vertical"/>
+                            <Setter Property="Margin" Value="0,0,15,0"/>
+                            <Setter Property="VerticalAlignment" Value="Top"/>
+                        </Style>
+                    </WrapPanel.Resources>
+                    
+                    <StackPanel>
+                        <Label Content="Разрешение" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <ComboBox Name="ResolutionComboBox" 
+                                  Width="120" 
+                                  SelectedIndex="1"
+                                  Background="{DynamicResource InputBrush}"
+                                  Foreground="{DynamicResource TextBrush}"
+                                  BorderBrush="{DynamicResource BorderBrush}">
+                            <ComboBoxItem Content="200 × 112"/>
+                            <ComboBoxItem Content="400 × 225"/>
+                            <ComboBoxItem Content="800 × 450"/>
+                            <ComboBoxItem Content="1920 × 1080"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <Label Content="Угол обзора" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Slider Name="FovSlider" 
+                                    Width="100" 
+                                    Minimum="30" 
+                                    Maximum="120" 
+                                    Value="90" 
+                                    VerticalAlignment="Center"/>
+                            <TextBlock Name="FovText" 
+                                       Text="90°" 
+                                       Width="35" 
+                                       VerticalAlignment="Center" 
+                                       Margin="8,0,0,0"
+                                       Foreground="{DynamicResource TextBrush}"
+                                       FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <Label Content="Сцена" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <ComboBox Name="SceneComboBox" 
+                                  Width="100" 
+                                  SelectedIndex="0"
+                                  Background="{DynamicResource InputBrush}"
+                                  Foreground="{DynamicResource TextBrush}"
+                                  BorderBrush="{DynamicResource BorderBrush}">
+                            <ComboBoxItem Content="Сцена 1"/>
+                            <ComboBoxItem Content="Сцена 2"/>
+                            <ComboBoxItem Content="Сцена 3"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <Label Content="Глубина отражений" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <ComboBox Name="DepthComboBox" 
+                                  Width="80" 
+                                  SelectedIndex="1"
+                                  Background="{DynamicResource InputBrush}"
+                                  Foreground="{DynamicResource TextBrush}"
+                                  BorderBrush="{DynamicResource BorderBrush}">
+                            <ComboBoxItem Content="3"/>
+                            <ComboBoxItem Content="6"/>
+                            <ComboBoxItem Content="9"/>
+                            <ComboBoxItem Content="12"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <StackPanel>
+                        <Label Content="Интегратор" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <ComboBox Name="IntegratorComboBox" 
+                                  Width="110" 
+                                  SelectedIndex="0"
+                                  Background="{DynamicResource InputBrush}"
+                                  Foreground="{DynamicResource TextBrush}"
+                                  BorderBrush="{DynamicResource BorderBrush}"
+                                  SelectionChanged="IntegratorComboBox_SelectionChanged">
+                            <ComboBoxItem Content="Монте-Карло"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Name="SamplesPanel">
+                        <Label Content="Семплы" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <ComboBox Name="SamplesComboBox" 
+                                  Width="80" 
+                                  SelectedIndex="0"
+                                  Background="{DynamicResource InputBrush}"
+                                  Foreground="{DynamicResource TextBrush}"
+                                  BorderBrush="{DynamicResource BorderBrush}">
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="8"/>
+                            <ComboBoxItem Content="16"/>
+                            <ComboBoxItem Content="32"/>
+                            <ComboBoxItem Content="64"/>
+                            <ComboBoxItem Content="128"/>
+                            <ComboBoxItem Content="256"/>
+                            <ComboBoxItem Content="512"/>
+                            <ComboBoxItem Content="1024"/>
+                            <ComboBoxItem Content="2048"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+    
+                        <Label Grid.Row="0"
+                               Content="Прогресс" 
+                               Foreground="{DynamicResource TextBrush}"
+                               FontWeight="SemiBold" 
+                               Padding="0" Margin="0,0,0,3"/>
+                        <ProgressBar Grid.Row="1"
+                                     Name="TopProgressBar" 
+                                     Width="120"
+                                     Height="4"
+                                     VerticalAlignment="Center"
+                                     Background="{DynamicResource BorderBrush}"
+                                     Foreground="{DynamicResource AccentBrush}"
+                                     Visibility="Collapsed"/>
+                    </Grid>
+                </WrapPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Name="RenderButton" 
+                            Content="▶ Рендер" 
+                            Style="{StaticResource ModernButton}"
+                            FontSize="14"
+                            Click="RenderButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <Border Grid.Row="1" 
+                Background="{DynamicResource BackgroundBrush}"
+                Padding="10">
+            <Border Background="{DynamicResource PanelBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                <Grid>
+                    <TextBlock Text="Нажмите 'Рендер' для начала"
+                               Name="PlaceholderText"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               FontSize="18"
+                               Foreground="{DynamicResource TextBrush}"
+                               Opacity="0.6"/>
+                    <Image Name="RenderImage" 
+                           Stretch="Uniform"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Margin="10"/>
+                </Grid>
+            </Border>
+        </Border>
+        
+        <Border Grid.Row="2" 
+                Background="{DynamicResource StatusBrush}" 
+                Padding="10,8">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Name="StatusText" 
+                           Text="Готов к рендеру" 
+                           Foreground="White" 
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"/>
+                <TextBlock Name="RenderTimeText" 
+                           Text="" 
+                           Foreground="White" 
+                           VerticalAlignment="Center" 
+                           Margin="20,0,0,0"/>
+                <TextBlock Name="ResolutionText" 
+                           Text="" 
+                           Foreground="White" 
+                           VerticalAlignment="Center" 
+                           Margin="20,0,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
